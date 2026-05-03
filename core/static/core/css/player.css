@@ -1,0 +1,211 @@
+/* ── Player Layout ── */
+.player-body { overflow: hidden; }
+
+.emotion-bg {
+  position: fixed; inset: 0; z-index: 0;
+  transition: background 1.2s ease;
+  background: radial-gradient(ellipse at 30% 50%, #0d2a1a 0%, #0a0a0a 70%);
+  pointer-events: none;
+}
+
+/* ── Topbar ── */
+.topbar {
+  position: relative; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+.topbar-title { font-size: 14px; font-weight: 600; letter-spacing: 0.3px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.status-text { font-size: 12px; color: #666; }
+
+/* ── Grid ── */
+.player-grid {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 24px;
+  padding: 24px;
+  height: calc(100vh - 57px);
+  overflow: hidden;
+}
+
+/* ── Camera Section ── */
+.cam-section { display: flex; flex-direction: column; gap: 16px; }
+
+.cam-wrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+  aspect-ratio: 4/3;
+  background: #111;
+}
+
+#video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1);
+}
+
+#overlay-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+.emotion-badge {
+  position: absolute; bottom: 14px; left: 14px;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50px;
+  padding: 8px 16px;
+  transition: all 0.4s ease;
+}
+
+.emotion-emoji { font-size: 20px; transition: all 0.3s; }
+.emotion-label {
+  font-size: 13px; font-weight: 600;
+  text-transform: capitalize;
+  color: #fff;
+  transition: color 0.4s;
+}
+
+/* ── Confidence Panel ── */
+.confidence-panel {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 14px 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.panel-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #555;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.conf-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.conf-emoji { font-size: 14px; width: 20px; text-align: center; }
+.conf-label { font-size: 12px; color: #aaa; width: 72px; flex-shrink: 0; text-transform: capitalize; }
+.conf-track { flex: 1; height: 5px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; }
+.conf-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; background: #1DB954; }
+.conf-pct { font-size: 11px; color: #555; width: 34px; text-align: right; }
+
+/* ── Music Section ── */
+.music-section {
+  display: flex; flex-direction: column; gap: 16px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* ── Now Playing ── */
+.now-playing-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex; gap: 18px; align-items: center;
+  transition: border-color 0.5s;
+}
+
+.album-art-wrap {
+  width: 90px; height: 90px;
+  border-radius: 10px; overflow: hidden;
+  flex-shrink: 0; background: rgba(255,255,255,0.05);
+  display: flex; align-items: center; justify-content: center;
+}
+#album-art { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; }
+.album-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+
+.track-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; color: #fff; }
+.track-artist { font-size: 13px; color: #aaa; margin-bottom: 2px; }
+.track-album { font-size: 12px; color: #555; }
+
+/* ── Controls ── */
+.controls {
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+}
+
+.ctrl-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 50%;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #ccc;
+  transition: all 0.15s;
+}
+.ctrl-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+.ctrl-play {
+  width: 56px; height: 56px;
+  background: #1DB954; border-color: transparent; color: #000;
+}
+.ctrl-play:hover { background: #1ed760; transform: scale(1.05); }
+
+/* ── Volume ── */
+.volume-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 4px;
+}
+#volume-slider { flex: 1; accent-color: #1DB954; height: 4px; cursor: pointer; }
+
+/* ── Queue ── */
+.queue-panel, .mood-history {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.queue-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.queue-item:last-child { border-bottom: none; }
+.queue-item:hover { opacity: 0.8; }
+.queue-thumb { width: 36px; height: 36px; border-radius: 5px; object-fit: cover; flex-shrink: 0; }
+.queue-name { font-size: 13px; font-weight: 500; }
+.queue-artist { font-size: 11px; color: #666; }
+
+/* ── Mood Timeline ── */
+.mood-dot-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.mood-chip {
+  display: flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px; padding: 4px 10px; font-size: 11px; color: #aaa;
+}
+
+/* ── Emotion color themes ── */
+body.emotion-happy    .emotion-bg { background: radial-gradient(ellipse at 40% 40%, #2d1f00 0%, #0a0a0a 70%); }
+body.emotion-sad      .emotion-bg { background: radial-gradient(ellipse at 40% 40%, #001428 0%, #0a0a0a 70%); }
+body.emotion-angry    .emotion-bg { background: radial-gradient(ellipse at 40% 40%, #2a0000 0%, #0a0a0a 70%); }
+body.emotion-fearful  .emotion-bg { background: radial-gradient(ellipse at 40% 40%, #1a0028 0%, #0a0a0a 70%); }
+body.emotion-surprised .emotion-bg { background: radial-gradient(ellipse at 40% 40%, #001a28 0%, #0a0a0a 70%); }
+body.emotion-disgusted .emotion-bg { background: radial-gradient(ellipse at 40% 40%, #0d2000 0%, #0a0a0a 70%); }
+body.emotion-neutral  .emotion-bg { background: radial-gradient(ellipse at 40% 40%, #1a1a1a 0%, #0a0a0a 70%); }
+
+@media (max-width: 900px) {
+  .player-grid { grid-template-columns: 1fr; height: auto; overflow: visible; }
+  .player-body { overflow: auto; }
+}
